@@ -1,0 +1,13 @@
+__pycache__/
+*.pyc
+.venv/
+.DS_Store
+.cache/
+.ruff_cache/
+/build/
+/analysis/*/raw/
+/analysis/*/work/
+/analysis/*/results/
+/analysis/regenerated/
+/analysis/.scratch/
+/analysis/cache/
