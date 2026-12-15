@@ -1,0 +1,65 @@
+{
+  "geometry": {
+    "figure7": {
+      "links": 141,
+      "worst_link": 4.538369680062715e-12,
+      "nearest_miss": 1.6994027067784856e-06
+    },
+    "figure8": {
+      "links": 113,
+      "worst_link": 4.1483483315118974e-12,
+      "nearest_miss": 1.69940158589732e-06,
+      "runs": 218,
+      "broader_chains": 217,
+      "split_chains": 1,
+      "max_panel_error": 4.439948408929695e-12
+    }
+  },
+  "r_log": 0.29510179877785137,
+  "r_linear": 0.26970312743809627,
+  "shuffle": {
+    "seed": 20261215,
+    "draws": 50000,
+    "mean": 0.29852848697176565,
+    "central_95": [
+      0.25565259263371176,
+      0.3407859585206841
+    ],
+    "p_two_sided": 0.8689026219475611
+  },
+  "mixture": {
+    "between": 0.040551940261175555,
+    "within": 0.03154690726200239,
+    "penalty": 0.019102948460807522,
+    "r": 0.29749423932848207
+  },
+  "rank": {
+    "D": 286,
+    "expected": 296.0,
+    "informative": 81,
+    "p_two_sided": 0.17866324391281543
+  },
+  "comparison": {
+    "left": 165,
+    "left_hosts": 104,
+    "left_literal": 162,
+    "left_literal_hosts": 103,
+    "disjoint": [
+      "K00351",
+      "K00880",
+      "K00701"
+    ],
+    "left_r": 0.4597041208894119,
+    "left_literal_r": 0.46407307115946866,
+    "right_hosts": 217,
+    "right_pairs": 549,
+    "right_planets": 767,
+    "shared_hosts": 90,
+    "shared_triples": 129,
+    "shared_triple_hosts": 87,
+    "matched_r": [
+      0.42655410666127297,
+      0.42637586725065535
+    ]
+  }
+}
