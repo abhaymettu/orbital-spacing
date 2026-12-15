@@ -1,6 +1,8 @@
 # Regenerate the two comparisons using only the tabulated source positions.
 args=commandArgs(TRUE);d=if(length(args))args[1] else 'reference'
 out=if(length(args)>1)args[2] else 'regenerated'
+if(!exists('compact_only',inherits=FALSE))compact_only=FALSE
+if(compact_only){ d='build';out='build/figures' }
 dir.create(out,recursive=TRUE,showWarnings=FALSE)
 tab=function(k)read.csv(file.path(d,paste0(k,'.csv')),stringsAsFactors=FALSE,check.names=FALSE)
 L=tab('left');R=tab('direct8');links=tab('join');links=links[!is.na(links$left),]
@@ -27,7 +29,7 @@ savePlot=function(n,f){
    pdf(dest,width=W,height=H,pointsize=10,useDingbats=FALSE,bg='white',family='Helvetica',title=n,version='1.4')
    f();dev.off()
    target=file.path(out,n)
-   if(!nzchar(Sys.which('pdftoppm')))stop('pdftoppm is needed to rasterize the figure')
+   if(!nzchar(Sys.which('pdftoppm'))){message('PDF only. Install pdftoppm for PNG.');next}
    code=system2('pdftoppm',c('-r','200','-singlefile','-png',shQuote(dest),shQuote(target)))
    stopifnot(code==0,file.exists(paste0(target,'.png')))
  }
@@ -154,4 +156,4 @@ sizeplot=function(){
  ln(.44,.55,11.06,.55)
  label(.44,.30,'Intervals use 50,000 resamples of stars. Centering subtracts the host mean log value on each axis.',9,muted)
 }
-savePlot('size-and-spacing',sizeplot)
+if(!compact_only)savePlot('size-and-spacing',sizeplot)

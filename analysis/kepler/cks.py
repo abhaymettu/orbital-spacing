@@ -3,7 +3,9 @@ import collections,csv,json
 from pathlib import Path
 from fractions import Fraction as F
 import numpy as np
-from order import ranks, path, infer
+import sys
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'panels'))
+from pathlaw import ranks, path, infer
 def get():
     hosts=collections.defaultdict(list)
     for line in Path('raw/table1.dat').read_text().splitlines():
