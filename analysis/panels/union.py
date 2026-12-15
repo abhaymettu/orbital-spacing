@@ -23,7 +23,7 @@ def index(catalog):
     pairs.sort()
     return [v[0] for v in pairs],pairs,periods
 
-def locate(idx,target,degree,tol):
+def locate(idx,target,degree,tol,solutions=None):
     keys,pairs,periods=idx
     best={};distinct=set();byplanets=set()
     lo=bisect.bisect_left(keys,target[0]-tol);hi=bisect.bisect_right(keys,target[0]+tol)
@@ -48,6 +48,7 @@ def locate(idx,target,degree,tol):
     for v,h,a,b in pairs[lo:hi]:
         if len({k for _,k,_ in periods[h]})<degree:continue
         visit(h,(a,b),{a[1],b[1]},abs(v-target[0]))
+    if solutions is not None:solutions.update(distinct)
     return sorted(best.values()),len(byplanets),len(distinct)
 def main():
     wide=coords(7)
