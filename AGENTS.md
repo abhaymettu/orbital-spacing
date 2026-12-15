@@ -27,3 +27,7 @@ Rscript --vanilla figures.R
 Run after `--compare`. Base R writes `build/nominal.csv`, `build/contrasts.csv` and three PDFs in `build/figures/`. Poppler's `pdftoppm` adds PNGs. [paired.R](paired.R) checks four paired contrasts against [the reference intervals](evidence/contrasts.csv) with an independent random stream.
 
 Follow [analysis/README.md](analysis/README.md) for the optional archive queries, the size plot, all historical checks and their dependencies. Changes to the extended analysis need its full replay. Never commit downloaded PDFs, source archives, raw tables or environments. Keep changes to the reference evidence explicit and explain any numerical differences. The source publications retain their own terms.
+
+## Research note
+
+The source is [Note.typ](Note.typ). With Typst 0.15.1 and the tracked figures, run `typst compile --root . Note.typ build/Note.pdf` after the small check. Inspect the seven pages, labels and links. The rendered [note](Note.pdf) is checked in so reading it needs no toolchain. Keep the shuffle question first, use the matched triple result as a sample check, and distinguish the plotted counts from the original catalogue.
