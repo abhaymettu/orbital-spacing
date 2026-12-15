@@ -30,7 +30,7 @@ def main():
     # At threshold equal to a peak, omit the block of tied triples.
     # The next distinct threshold therefore samples each attainable point set.
     grid=[1.7,1.8,2,2.5,3,3.5,4,5,6,8,10,12,15,20,25,30,40,50,100,2662,3000]
-    rows=curves(A,[math.log(1.7)]+thresholds+[math.log(3000)],'events')
+    rows=curves(A,thresholds+[math.log(3000)],'events')
     rows+=curves(A,list(map(math.log,grid)),'grid')
     rows+=curves(triples(P,3),list(map(math.log,grid)),'multis')
     output('results/cutoffs.csv',rows)
