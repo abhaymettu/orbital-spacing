@@ -1,0 +1,22 @@
+{
+  "keplernames": {
+    "query": "select kepid,pl_name,koi_name,kepler_name from keplernames order by kepid,koi_name,pl_name",
+    "rows": 2818,
+    "sha256": "cd5c4359981ee90932e313bcb8844f1e2b2e86f99cf09407cf541ed2939089e2"
+  },
+  "orbits": {
+    "query": "select hostname,pl_name,default_flag,sy_snum,sy_pnum,cb_flag,discoverymethod,disc_year,disc_pubdate,disc_facility,tran_flag,rv_flag,ttv_flag,ima_flag,pl_orbper,pl_orbpererr1,pl_orbpererr2,pl_orbperlim,pl_rade,pl_bmasse,pl_orbsmax,st_mass,st_rad,rowupdate,releasedate,pl_pubdate,pl_refname,gaia_dr3_id from ps where sy_pnum>=2 order by hostname,pl_name,releasedate,pl_pubdate,pl_orbper",
+    "rows": 19307,
+    "sha256": "9c8152e67cee3ddeb0c77bab6d2475ced928007e691f020677f53bcde5869e50"
+  },
+  "composite": {
+    "query": "select hostname,pl_name,sy_snum,sy_pnum,cb_flag,discoverymethod,disc_year,disc_pubdate,disc_facility,tran_flag,rv_flag,ttv_flag,ima_flag,pl_orbper,pl_orbpererr1,pl_orbpererr2,pl_orbperlim,pl_rade,pl_bmasse,pl_orbsmax,st_mass,st_rad,gaia_dr3_id from pscomppars where sy_pnum>=2 order by hostname,pl_name",
+    "rows": 2692,
+    "sha256": "a55404d82b22da8594c710e2ecd7ea808472f844798ff86fc8c7aa0eb73b5181"
+  },
+  "reference_radii": {
+    "query": "select hostname,pl_name,sy_snum,sy_pnum,cb_flag,default_flag,tran_flag,pl_orbper,pl_orbperlim,pl_rade,pl_radelim,disc_year,disc_pubdate,releasedate,pl_pubdate,pl_refname from ps where sy_pnum>=3 order by hostname,pl_name,default_flag,releasedate,pl_pubdate,pl_orbper,pl_rade",
+    "rows": 10089,
+    "sha256": "4476f20c8565f386b8a0b4e99211fff0cbe30207ebacc594001642c25ff85152"
+  }
+}
